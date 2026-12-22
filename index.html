@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101526">
+  <meta name="description" content="8-BIT HERO QUEST - ミッションをクリアして冒険するRPGタスクアプリ">
+  <title>8-BIT HERO QUEST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div>
+        <div class="logo">8-BIT HERO QUEST</div>
+        <small>YOUR DAILY ADVENTURE</small>
+      </div>
+      <div class="save-status" id="saveStatus">LOCAL SAVE</div>
+    </header>
+
+    <main>
+      <section class="hero-panel panel">
+        <div class="section-heading">
+          <span>YOUR HERO</span>
+          <span id="heroClass">BEGINNER</span>
+        </div>
+
+        <div class="hero-layout">
+          <canvas id="heroCanvas" width="128" height="128"></canvas>
+          <div class="hero-info">
+            <h2 id="heroName">LONE HERO</h2>
+            <div class="level">LEVEL <b id="level">1</b></div>
+            <div class="xp-track">
+              <div id="xpBar"></div>
+            </div>
+            <small id="xpText">0 / 100 XP</small>
+            <div class="hp-line">HP <span id="heroHP">100</span></div>
+            <div class="stat-line">
+              STR <b id="str">5</b>
+              VIT <b id="vit">5</b>
+              INT <b id="int">5</b>
+            </div>
+            <small>未使用ポイント：<b id="statPoints">0</b></small>
+          </div>
+        </div>
+
+        <div class="hero-equipment" id="equipmentText">
+          武器：木の剣 / 防具：布の服
+        </div>
+        <div class="hero-actions">
+          <button id="statButton">ステータス振分</button>
+          <button id="jobButton">職業変更</button>
+          <button id="equipmentButton">装備変更</button>
+        </div>
+      </section>
+
+      <section class="battle-panel panel">
+        <div class="section-heading">
+          <span>ADVENTURE BATTLE</span>
+          <span id="battleArea">はじまりの草原</span>
+        </div>
+
+        <div class="battle-scene" id="battleScene">
+          <div class="scene-label" id="sceneLabel">STAGE 01</div>
+          <canvas id="monsterCanvas" width="128" height="128"></canvas>
+          <canvas id="battleHeroCanvas" width="128" height="128"></canvas>
+          <div id="damageLayer"></div>
+          <div id="battleMessage">冒険を始めよう！</div>
+          <div class="enemy-info">
+            <b id="enemyName">スライム</b>
+            <div class="enemy-hp-track">
+              <div id="enemyHPBar"></div>
+            </div>
+            <small id="enemyHPText">100 / 100</small>
+          </div>
+        </div>
+
+        <div class="battle-bottom">
+          <div>DEFEATED <b id="killCount">0</b></div>
+          <div>COMBO <b id="combo">0</b></div>
+          <div>BEST <b id="bestCombo">0</b></div>
+        </div>
+        <div id="battleLog" class="battle-log">ミッションをクリアして攻撃しよう。</div>
+      </section>
+
+      <section class="panel mission-panel">
+        <div class="section-heading">
+          <span>DAILY MISSIONS</span>
+          <span id="missionDate"></span>
+        </div>
+
+        <div class="date-controls">
+          <button id="prevDay">◀</button>
+          <input type="date" id="selectedDate">
+          <button id="nextDay">▶</button>
+          <button id="todayButton">今日</button>
+        </div>
+
+        <div class="mission-progress">
+          <div class="progress-track">
+            <div id="missionProgress"></div>
+          </div>
+          <small id="missionProgressText">0 / 0 CLEARED</small>
+        </div>
+
+        <div id="taskList"></div>
+
+        <div class="add-task">
+          <input id="taskTitle" maxlength="80" placeholder="新しいミッションを入力">
+          <input id="taskReminder" type="time" title="リマインダー">
+          <button id="addTaskButton">ADD +</button>
+        </div>
+        <small class="hint">ミッション削除で獲得経験値と敵へのダメージも取り消します。</small>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">WORLD MAP</div>
+        <div id="worldMap" class="world-map"></div>
+        <div class="hint">レベルを上げて新しい地域を解放しよう。</div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">EQUIPMENT</div>
+        <div id="equipmentList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">MONSTER ENCYCLOPEDIA</div>
+        <div class="book-info">
+          発見したモンスター：<b id="discovered">0</b> / 300
+        </div>
+        <div id="monsterBook" class="monster-book"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">ADVENTURE RECORD</div>
+        <div class="record-tabs">
+          <button data-record="month" class="active">MONTHLY</button>
+          <button data-record="year">YEARLY</button>
+        </div>
+        <div id="recordContent"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">SETTINGS / SAVE DATA</div>
+        <div class="settings-grid">
+          <button id="exportButton">データを書き出す</button>
+          <button id="importButton">データを読み込む</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <button id="soundButton">サウンド：OFF</button>
+          <button id="resetButton" class="danger">ゲーム初期化</button>
+        </div>
+        <p class="hint">データはこのブラウザの端末内に保存されます。定期的にバックアップしてください。</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>8-BIT HERO QUEST</div>
+      <small>EVERY MISSION IS AN ADVENTURE.</small>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModal" class="close-button">X</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
